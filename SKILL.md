@@ -1,5 +1,5 @@
 ---
-name: design-architecture-ros2-drawio
+name: ros2-architecture-design-drawio
 description: Design, document, or update the ROS 2 architecture of any project using editable Draw.io diagrams. Use when asked to design a ROS 2 system or visualize an existing workspace, its subsystems, node and interface graph, deployment, TF, or connected robot hardware.
 ---
 
