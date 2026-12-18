@@ -64,7 +64,7 @@ Open a new Codex session from the target project's root. The two skills appear a
 
 | Target location | Content |
 | --- | --- |
-| `docs/architecture/` | Editable `.drawio` files, matching `.png` previews, and a source-linked diagram index |
+| `docs/architecture/` | Editable `.drawio` files, matching `.png` previews with visual legends, and a source-linked diagram index |
 | `docs/figures/` | External logos, illustrations or component images used by the diagrams, with attribution |
 
 ## Regenerate PNG previews
