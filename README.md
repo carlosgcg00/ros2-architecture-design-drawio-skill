@@ -12,7 +12,17 @@ To keep the skill as a Git submodule, run the following in the target project wi
 git submodule add "$SKILL_REPO_URL" .agents/skills/design-architecture-ros2-drawio
 ```
 
-In a fresh clone of the target project, run `git submodule update --init -- .agents/skills/design-architecture-ros2-drawio`. Open Codex from the target project's root. If you also have `ros2-engineering-skills` and `drawio`, the skill uses their guidance when relevant. Native Draw.io files can be authored with the instructions in this package alone. [Codex skill discovery](https://developers.openai.com/codex/skills)
+In a fresh clone of the target project, run `git submodule update --init -- .agents/skills/design-architecture-ros2-drawio`. Open Codex from the target project's root. [Codex skill discovery](https://developers.openai.com/codex/skills)
+
+## Requirements and recommended skills
+
+| Dependency | Role |
+| --- | --- |
+| Local Draw.io Desktop and Python 3 | Required for the complete `.drawio` and `.png` deliverable. Draw.io Desktop renders the PNGs locally and embeds the editable diagrams. |
+| `ros2-engineering-skills` | Recommended. Codex uses its guidance for the ROS 2 domains relevant to the project when the skill is available. |
+| `drawio` | Recommended. Codex uses its local authoring and export guidance when the skill is available. |
+
+The bundled references support local `.drawio` authoring on their own. The workflow can produce the editable sources when PNG export is unavailable. The hosted Draw.io MCP server is optional and sits outside the project's generation and export workflow.
 
 ## Use
 
