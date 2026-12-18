@@ -16,13 +16,14 @@ In a fresh clone of the target project, run `git submodule update --init -- .age
 
 ## Requirements and recommended skills
 
-| Dependency | Role |
-| --- | --- |
-| Local Draw.io Desktop and Python 3 | Required for the complete `.drawio` and `.png` deliverable. Draw.io Desktop renders the PNGs locally and embeds the editable diagrams. |
-| `ros2-engineering-skills` | Recommended. Codex uses its guidance for the ROS 2 domains relevant to the project when the skill is available. |
-| `drawio` | Recommended. Codex uses its local authoring and export guidance when the skill is available. |
+**Required for the full `.drawio` and `.png` deliverable.** Install Python 3 and a local copy of Draw.io Desktop. The exporter renders PNGs locally and embeds the editable diagrams. See [Regenerate PNG previews](#regenerate-png-previews) for how to point the exporter to your installation.
 
-The bundled references support local `.drawio` authoring on their own. The workflow can produce the editable sources when PNG export is unavailable. The hosted Draw.io MCP server is optional and sits outside the project's generation and export workflow.
+**For the best results, install both companion skills.** Follow their upstream installation instructions so Codex can discover them in the target project. When available, the architecture skill uses their guidance in this order.
+
+1. `ros2-engineering-skills` helps interpret launch files, nodes, interfaces, QoS, and TF before drawing. [ROS 2 Engineering Skills](https://github.com/dbwls99706/ros2-engineering-skills)
+2. `drawio` guides native Draw.io authoring, layout, and local export. [Official Draw.io skill](https://github.com/jgraph/drawio-mcp/tree/main/plugins/codex/drawio/skills/drawio)
+
+Both companion skills are optional. The bundled references cover the workflow when either is unavailable. The project generates and exports its files locally, so the hosted Draw.io MCP server is optional. When local PNG export is unavailable, the workflow can still deliver editable `.drawio` files.
 
 ## Use
 
