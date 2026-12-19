@@ -1,5 +1,6 @@
 import base64
 import json
+import re
 from pathlib import Path
 import tempfile
 import unittest
@@ -13,6 +14,7 @@ from validate_diagram import TOKENS, read_page, validate_page
 FIXTURE = Path(__file__).parent / "fixtures" / "software_only"
 DIAGRAM = FIXTURE / "01-L3-ROS-communication.drawio"
 ASSETS = TOKENS.parent
+REPO = ASSETS.parent
 
 
 class DiagramValidationTests(unittest.TestCase):
@@ -29,12 +31,36 @@ class DiagramValidationTests(unittest.TestCase):
 
     def test_templates(self):
         paths = sorted((ASSETS / "templates").glob("*.drawio"))
-        self.assertEqual(len(paths), 10)
+        self.assertEqual(len(paths), 19)
         for path in paths:
             with self.subTest(path=path):
                 page = read_page(path)
                 self.assertEqual(validate_page(page, self.tokens, allow_placeholders=True), ([], []))
                 self.assertIn("unresolved template placeholder", " ".join(validate_page(page, self.tokens)[0]))
+
+    def test_view_catalog_pairs_each_template_with_a_golden(self):
+        catalog = (REPO / "references/viewpoints.md").read_text()
+        entries = re.findall(
+            r"\| ([A-Z]+) \| .*?\[Template\]\(\.\./assets/templates/([^)]*)\)"
+            r" \| \[Example\]\(\.\./examples/([^)]*)\)", catalog
+        )
+        self.assertEqual(len(entries), 18)
+        self.assertEqual(len({entry[0] for entry in entries}), 18)
+        self.assertEqual(sorted(entry[1] for entry in entries),
+                         sorted(path.name for path in (ASSETS / "templates").glob("*.drawio") if path.stem != "base"))
+        self.assertEqual(sorted(entry[2] for entry in entries),
+                         sorted(path.name for path in (REPO / "examples").glob("*.drawio")))
+        for viewpoint, _, example in entries:
+            with self.subTest(viewpoint=viewpoint):
+                page = read_page(REPO / "examples" / example)
+                self.assertEqual(validate_page(page, self.tokens), ([], []))
+
+    def test_large_graph_density_warns_without_blocking_export(self):
+        page = read_page(FIXTURE.parent / "large_graph" / "unrefined.drawio")
+        errors, warnings = validate_page(page, self.tokens)
+        self.assertEqual(errors, [])
+        self.assertIn("26 architectural vertices", " ".join(warnings))
+        self.assertIn("25 architectural connectors", " ".join(warnings))
 
     def test_library_objects(self):
         entries = json.loads(ET.parse(ASSETS / "ros2-shape-library.xml").getroot().text)

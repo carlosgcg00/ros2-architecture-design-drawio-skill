@@ -27,6 +27,7 @@
     "node_padding": 12,
     "stroke_width": 1.5,
     "connector_width": 1.5,
+    "edge_label_padding": 8,
     "corner_radius": 6
   },
   "categories": {

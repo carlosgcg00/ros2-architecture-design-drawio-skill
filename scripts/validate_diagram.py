@@ -19,6 +19,8 @@ from validate_architecture import read_json, validate as validate_architecture
 
 TOKENS = Path(__file__).resolve().parents[1] / "assets" / "design-tokens.yaml"
 MAX_PAGE_BYTES = 16 * 1024 * 1024
+MAX_ARCHITECTURE_VERTICES = 18
+MAX_ARCHITECTURE_CONNECTORS = 24
 PLACEHOLDER = re.compile(r"\{\{\s*[A-Z][A-Z_0-9]*\s*\}\}")
 NODE_STYLE = ("fillColor", "strokeColor", "fontColor", "strokeWidth", "shape", "rounded",
               "arcSize", "absoluteArcSize", "dashed", "dashPattern", "perimeter")
@@ -142,6 +144,25 @@ def geometry_errors(identity, cell):
                 yield f"{identity}: missing {terminal} terminal or point"
 
 
+def architectural_cell(cell, wrapper):
+    return (
+        wrapper.get("legend") != "1"
+        and wrapper.get("diagram_role") != "decoration"
+        and style_properties(cell.get("style", "")).get("shape") != "text"
+    )
+
+
+def density_warnings(cells, wrappers):
+    content = [cell for identity, cell in cells.items() if architectural_cell(cell, wrappers[identity])]
+    for field, label, limit in (
+        ("vertex", "architectural vertices", MAX_ARCHITECTURE_VERTICES),
+        ("edge", "architectural connectors", MAX_ARCHITECTURE_CONNECTORS),
+    ):
+        count = sum(cell.get(field) == "1" for cell in content)
+        if count > limit:
+            yield f"density: {count} {label} exceed the guideline of {limit}; consider a child view"
+
+
 def layout_warnings(model, cells, wrappers):
     boxes = {}
     canvas = None
@@ -154,7 +175,7 @@ def layout_warnings(model, cells, wrappers):
         props = style_properties(cell.get("style", ""))
         if cell.get("vertex") != "1" or geom is None or geom.get("relative") == "1":
             continue
-        if props.get("shape") == "text":
+        if props.get("shape") == "text" or wrappers[identity].get("diagram_role") == "decoration":
             continue
         boxes[identity] = tuple(float(geom.get(key, "0")) for key in ("x", "y", "width", "height"))
     for identity, (x, y, w, h) in boxes.items():
@@ -276,6 +297,8 @@ def validate_page(model, tokens, architecture=None, allow_placeholders=False, di
         errors.append(f"legend has an unused or mismatched sample for {token}")
     if not used and not legend and not allow_placeholders:
         warnings.append("no semantic style tags found; check the legend manually")
+    if not allow_placeholders:
+        warnings.extend(density_warnings(cells, wrappers))
     try:
         warnings.extend(layout_warnings(model, cells, wrappers))
     except ValueError:

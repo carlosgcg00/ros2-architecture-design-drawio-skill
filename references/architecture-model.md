@@ -1,6 +1,6 @@
 # Architecture model and traceability
 
-Use docs/architecture/architecture.json to share evidence, identities and scope across several views. A one-off diagram can use an internal view plan. The [JSON Schema](../schemas/architecture.schema.json) defines the 1.0 file format. Use null in nullable fields for unknown or undecided values. Keep ROS names as observed or specified. See the [software-only example](../tests/fixtures/software_only/architecture.json).
+Use architecture.json in the selected output directory (docs/architecture/ by default) to share evidence, identities and scope across several views. A one-off diagram can use an internal view plan. The [JSON Schema](../schemas/architecture.schema.json) defines the 1.0 file format. Use null in nullable fields for unknown or undecided values. Keep ROS names as observed or specified. See the [software-only example](../tests/fixtures/software_only/architecture.json).
 
 | Collection | Purpose |
 | --- | --- |
