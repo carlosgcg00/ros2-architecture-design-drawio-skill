@@ -20,3 +20,9 @@
 | Physical robot | Components, location, function, power and data connections when verified, and counterpart in software or simulation when applicable |
 
 Use the evidence labels **source-defined**, **runtime-observed**, **vendor-documented**, **proposed**, and **unverified** where the distinction affects interpretation. Retain paths or links for consequential claims. For a graph that differs by mode, show the selected mode on each diagram or create separate views. Keep interfaces and package dependencies in separate views when both are needed.
+
+Inspect visible workspaces and overlays, including package.xml, CMakeLists.txt, setup.py/setup.cfg, plugin declarations, Python/XML/YAML launch files, SDF/SRDF, controllers, bridges and Docker/Compose/systemd when present. Record the selected launch entry point, argument values and conditional branches. Keep unresolved substitutions visible.
+
+For runtime observations record date, namespace, profile, domain and environment where known. Use graph and TF inspection only. Keep launch, goals, publication, parameter changes, firmware and actuator operations outside the documentation pass. Scope conclusions to the observed graph.
+
+Record conflicting observations separately, including the profile and source of each. Keep an inference reason for deductions. Use the [ROS semantics](ros2-semantics.md) and [model](architecture-model.md) when maintaining cross-view traceability.
